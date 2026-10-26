@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consola Domo XR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="21" height="21" viewBox="0 0 21 21" fill="none">
+          <rect x="2.5" y="3" width="16" height="3.4" rx="1" fill="currentColor"/>
+          <rect x="2.5" y="8.8" width="7.2" height="3.4" rx="1" fill="currentColor" opacity=".5"/>
+          <rect x="11.3" y="8.8" width="7.2" height="3.4" rx="1" fill="currentColor" opacity=".5"/>
+          <rect x="2.5" y="14.6" width="16" height="3.4" rx="1" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-name">Domo XR · Jenga</div>
+        <div class="brand-sub">CONSOLA DEL OPERADOR</div>
+      </div>
+    </div>
+
+    <div class="sess">
+      <div class="stat"><span class="stat-k">Sesión</span><span class="stat-v" id="v-code">----</span></div>
+      <div class="stat"><span class="stat-k">Cascos</span>
+        <span class="stat-v"><span id="v-conn">0</span><span class="muted">/<span id="v-max">4</span></span></span>
+      </div>
+      <div class="stat"><span class="stat-k">En línea</span><span class="stat-v" id="v-up">--:--</span></div>
+      <div class="health idle" id="v-health"><span class="dot"></span><span id="v-health-t">Conectando…</span></div>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-tab="partida">Partida</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="sala">Sala</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="registro">
+      Registro <span class="tab-count" id="v-warns" hidden>0</span>
+    </button>
+  </nav>
+
+  <!-- No bloquea: la consola se sigue viendo y se reconecta sola. -->
+  <div class="offline-bar" id="offline" hidden>
+    <span class="dot"></span>
+    <span>Sin conexión con el juego. Esperando a que Unity levante el servidor.</span>
+  </div>
+</header>
+
+<main>
+  <!-- ===================================================== PARTIDA -->
+  <div class="grid" id="t-partida">
+    <div class="col">
+      <div class="section-h">Cascos <span class="n" id="v-slots"></span></div>
+      <div class="players" id="players"></div>
+    </div>
+
+    <div class="col">
+      <section class="panel">
+        <div class="section-h">Atención</div>
+        <div id="alerts"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-h">Partida</div>
+        <div class="xstatus" id="v-exp">—</div>
+        <button class="btn btn-accent" id="b-restart-tower">Reiniciar torre en todos</button>
+        <div class="hint" id="b-restart-tower-hint" hidden>Tocá de nuevo para confirmar.</div>
+        <div class="controls" id="controls"></div>
+        <label class="kv switch">
+          <span>Los jugadores pueden reiniciar</span>
+          <input type="checkbox" id="c-restart">
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="section-h">Sesión</div>
+        <div class="msgrow">
+          <input type="text" id="msg-text" placeholder="Mensaje a todos los cascos" maxlength="160">
+          <button class="btn" id="b-msg">Enviar</button>
+        </div>
+        <button class="btn btn-crit" id="b-endsession">Reiniciar sesión</button>
+        <div class="hint" id="b-endsession-hint" hidden>Tocá de nuevo para confirmar.</div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ======================================================== SALA -->
+  <div class="grid" id="t-sala" hidden>
+    <div class="col">
+      <section class="panel">
+        <div class="section-h">Ubicación en la sala</div>
+        <div id="room-rows"></div>
+        <button class="btn btn-accent" id="b-realign-all">Volver a ubicar a todos</button>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="panel">
+        <div class="section-h">Mapa de la sala</div>
+        <div class="xstatus" id="map-state">—</div>
+        <div id="map-actions"></div>
+      </section>
+
+      <section class="panel">
+        <div class="section-h">Cómo leerlo</div>
+        <p class="prose">
+          Con dos o más QR vistos, el giro sale de las posiciones y el error ronda 1 cm.
+          Con uno solo sale de la normal del código y sube a 10–20 cm a 5 m de distancia.
+        </p>
+        <div class="note"><b>Si un casco queda sin ubicar:</b> pedile que mire 2 o 3 segundos
+          cualquier QR de la pared. No hace falta que lo mire durante el juego.</div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================================================== REGISTRO -->
+  <div class="grid one" id="t-registro" hidden>
+    <div class="col">
+      <section class="panel">
+        <div class="section-h">Registro de la sesión</div>
+        <div class="filters">
+          <button class="btn btn-sm" id="f-all" aria-pressed="true">Todo</button>
+          <button class="btn btn-sm" id="f-warn" aria-pressed="false">Solo avisos</button>
+        </div>
+        <div class="log" id="log"></div>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

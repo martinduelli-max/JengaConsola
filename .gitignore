@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# PyInstaller: el ejecutable se arma en cada maquina, no se versiona
+build/
+dist/
+*.spec
+
+# Unity genera el .meta al copiar el puente a Assets/; no pertenece a este repo
+*.meta
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Windows
+Thumbs.db
+desktop.ini
